@@ -1,18 +1,18 @@
 import tkinter as tk
 from tkinter import messagebox
 
-# Главное приложение для исправления раскладки
+# Главное приложение для исправления раскладки \ # Main layout fixing application
 class LayoutConverterApp:
     
-    # Инициализация окна и всех компонентов
+    # Инициализация окна и всех компонентов \ # Window and all components initialization
     def __init__(self, root):
         self.root = root
-        self.root.title("ROBCO UNIFIED OS // LAYOUT FIXER v1.0")
+        self.root.title("NEW PAGE INC UNIFIED OS // LAYOUT FIXER v1.0")
         self.root.geometry("720x600")
         self.root.minsize(600, 500)
         self.root.configure(bg="#0a0f0a")
         
-        # Цветовая палитра терминала
+        # Цветовая палитра терминала \ # Terminal color palette
         self.bg_dark = "#0a0f0a"
         self.bg_input = "#050a05"
         self.fg_main = "#33ff33"
@@ -20,7 +20,7 @@ class LayoutConverterApp:
         self.fg_bright = "#66ff66"
         self.highlight = "#003300"
         
-        # Шрифты в стиле старого терминала
+        # Шрифты в стиле старого терминала \ # Fonts in old terminal style
         self.font_main = ("Courier New", 12)
         self.font_title = ("Courier New", 16, "bold")
         self.font_ui = ("Courier New", 11, "bold")
@@ -32,47 +32,47 @@ class LayoutConverterApp:
 
         self.root.bind('<Control-Return>', lambda event: self.convert_text())
 
-    # Создание таблиц замены символов для перевода
+    # Создание таблиц замены символов для перевода \ # Creating character replacement tables for translation
     def setup_dictionaries(self):
-        # Английская и русская раскладки (нижний регистр)
+        # Английская и русская раскладки (нижний регистр) \ # English and Russian layouts (lowercase)
         en_lower = "qwertyuiop[]asdfghjkl;'zxcvbnm,./"
         ru_lower = "йцукенгшщзхъфывапролджэячсмитьбю."
         en_upper = en_lower.upper()
         ru_upper = ru_lower.upper()
 
-        # Таблицы для перевода EN->RU и RU->EN
+        # Таблицы для перевода EN->RU и RU->EN \ # Tables for EN->RU and RU->EN translation
         self.trans_en_to_ru = str.maketrans(en_lower + en_upper, ru_lower + ru_upper)
         self.trans_ru_to_en = str.maketrans(ru_lower + ru_upper, en_lower + en_upper)
         
-        # Таблица для режима "Фулл хаус" (меняет всё одновременно)
+        # Таблица для режима "Фулл хаус" (меняет всё одновременно) \ # Table for "Full House" mode (swaps everything at once)
         self.trans_swap = str.maketrans(
             en_lower + en_upper + ru_lower + ru_upper,
             ru_lower + ru_upper + en_lower + en_upper
         )
 
-        # Наборы букв для определения языка (только буквы, без знаков препинания)
+        # Наборы букв для определения языка (только буквы, без знаков препинания) \ # Letter sets for language detection (letters only, no punctuation)
         self.ru_letters = set("йцукенгшщзхъфывапролджэячсмитьбюЙЦУКЕНГШЩЗХЪФЫВАПРОЛДЖЭЯЧСМИТЬБЮ")
         self.en_letters = set("qwertyuiopasdfghjklzxcvbnmQWERTYUIOPASDFGHJKLZXCVBNM")
 
-    # Создание графического интерфейса
+    # Создание графического интерфейса \ # Building the graphical user interface
     def setup_ui(self):
-        # Заголовок с информацией о системе
+        # Заголовок с информацией о системе \ # Header with system information
         header = tk.Frame(self.root, bg=self.bg_dark)
         header.pack(fill='x', padx=10, pady=(10, 5))
         
-        tk.Label(header, text="> ROBCO INDUSTRIES UNIFIED OPERATING SYSTEM",
+        tk.Label(header, text="> NEW PAGE INC UNIFIED OPERATING SYSTEM",
                  font=self.font_title, bg=self.bg_dark, fg=self.fg_main, anchor='w').pack(fill='x', padx=10, pady=5)
-        tk.Label(header, text="  COPYRIGHT 2075-2077 ROBCO INDUSTRIES -Server 1-",
+        tk.Label(header, text="  COPYRIGHT 2075-2077 NEW PAGE INC -Server 1-",
                  font=self.font_small, bg=self.bg_dark, fg=self.fg_dim, anchor='w').pack(fill='x', padx=10)
         tk.Label(header, text="  > LAYOUT FIXER MODULE LOADED...",
                  font=self.font_small, bg=self.bg_dark, fg=self.fg_dim, anchor='w').pack(fill='x', padx=10, pady=(0, 5))
 
-        # Мигающий курсор под заголовком
+        # Мигающий курсор под заголовком \ # Blinking cursor under the header
         self.cursor_label = tk.Label(self.root, text="█",
                                      font=self.font_main, bg=self.bg_dark, fg=self.fg_main)
         self.cursor_label.pack(anchor='w', padx=15)
 
-        # Поле ввода текста
+        # Поле ввода текста \ # Text input field
         tk.Label(self.root, text="> INPUT TEXT:", font=self.font_ui,
                  bg=self.bg_dark, fg=self.fg_main, anchor='w').pack(fill='x', padx=15, pady=(10, 0))
         self.input_text = tk.Text(self.root, height=7, font=self.font_main,
@@ -82,7 +82,7 @@ class LayoutConverterApp:
                                   highlightbackground=self.fg_dim, highlightthickness=1)
         self.input_text.pack(fill='x', padx=15, pady=5)
 
-        # Поле вывода текста
+        # Поле вывода текста \ # Text output field
         tk.Label(self.root, text="> OUTPUT TEXT:", font=self.font_ui,
                  bg=self.bg_dark, fg=self.fg_main, anchor='w').pack(fill='x', padx=15, pady=(10, 0))
         self.output_text = tk.Text(self.root, height=7, font=self.font_main,
@@ -92,7 +92,7 @@ class LayoutConverterApp:
                                    highlightbackground=self.fg_dim, highlightthickness=1)
         self.output_text.pack(fill='x', padx=15, pady=5)
 
-        # Блок кнопок управления
+        # Блок кнопок управления \ # Control buttons block
         btn_frame = tk.Frame(self.root, bg=self.bg_dark)
         btn_frame.pack(pady=20)
 
@@ -106,19 +106,19 @@ class LayoutConverterApp:
         tk.Button(btn_frame, text="[ COPY ]", command=self.copy_to_clipboard, **btn_style).grid(row=0, column=2, padx=5)
         tk.Button(btn_frame, text="[ CLEAR ]", command=self.clear_fields, **btn_style).grid(row=0, column=3, padx=5)
 
-        # Строка статуса внизу окна
+        # Строка статуса внизу окна \ # Status bar at the bottom of the window
         status_bar = tk.Frame(self.root, bg=self.bg_dark)
         status_bar.pack(fill='x', padx=10, pady=(5, 10))
         self.status_label = tk.Label(status_bar, text="> READY. PRESS [DECRYPT] OR CTRL+ENTER",
                                      font=self.font_small, bg=self.bg_dark, fg=self.fg_dim, anchor='w')
         self.status_label.pack(fill='x', padx=10, pady=4)
 
-    # Запуск анимации мигающего курсора
+    # Запуск анимации мигающего курсора \ # Start blinking cursor animation
     def start_cursor_blink(self):
         self.cursor_visible = True
         self.blink_cursor()
 
-    # Анимация мигания курсора (каждые 500мс)
+    # Анимация мигания курсора (каждые 500мс) \ # Cursor blink animation (every 500ms)
     def blink_cursor(self):
         self.cursor_visible = not self.cursor_visible
         if self.cursor_visible:
@@ -127,22 +127,22 @@ class LayoutConverterApp:
             self.cursor_label.config(text=" ")
         self.root.after(500, self.blink_cursor)
 
-    # Обновление текста в строке статуса
+    # Обновление текста в строке статуса \ # Update status bar text
     def set_status(self, msg):
         self.status_label.config(text=f"> {msg}")
 
-    # Главная функция перевода текста
+    # Главная функция перевода текста \ # Main text translation function
     def convert_text(self, event=None):
         text = self.input_text.get("1.0", tk.END).strip()
         if not text:
             self.set_status("ERROR: NO INPUT DETECTED")
             return
 
-        # Определение наличия русских и английских букв
+        # Определение наличия русских и английских букв \ # Detecting Russian and English letters
         has_ru = any(char in self.ru_letters for char in text)
         has_en = any(char in self.en_letters for char in text)
 
-        # Выбор режима перевода
+        # Выбор режима перевода \ # Choosing translation mode
         mode = None
         if has_ru and has_en:
             mode = self.show_mixed_dialog()
@@ -158,7 +158,7 @@ class LayoutConverterApp:
             self.set_status("NO ALPHABET DETECTED. OUTPUT UNCHANGED.")
             return
 
-        # Применение нужной таблицы перевода
+        # Применение нужной таблицы перевода \ # Applying the required translation table
         if mode == 'en_to_ru':
             result = text.translate(self.trans_en_to_ru)
         elif mode == 'ru_to_en':
@@ -173,7 +173,7 @@ class LayoutConverterApp:
         self.output_text.insert("1.0", result)
         self.set_status(f"TRANSLATION COMPLETE. MODE: {mode.upper()}")
 
-    # Диалог выбора режима для смешанного текста
+    # Диалог выбора режима для смешанного текста \ # Mode selection dialog for mixed text
     def show_mixed_dialog(self):
         dialog = tk.Toplevel(self.root)
         dialog.title(">> MIXED LAYOUT DETECTED")
@@ -183,7 +183,7 @@ class LayoutConverterApp:
         dialog.transient(self.root)
         dialog.grab_set()
 
-        # Центрирование диалога относительно главного окна
+        # Центрирование диалога относительно главного окна \ # Centering dialog relative to main window
         dialog.update_idletasks()
         x = self.root.winfo_x() + (self.root.winfo_width() - 480) // 2
         y = self.root.winfo_y() + (self.root.winfo_height() - 240) // 2
@@ -206,7 +206,7 @@ class LayoutConverterApp:
                     'activebackground': self.fg_main, 'activeforeground': self.bg_dark,
                     'highlightthickness': 0}
 
-        # Кнопки выбора режима перевода
+        # Кнопки выбора режима перевода \ # Translation mode selection buttons
         btn_frame1 = tk.Frame(dialog, bg=self.bg_dark)
         btn_frame1.pack(pady=5)
         tk.Button(btn_frame1, text="[1] EN -> RU ONLY", command=lambda: set_result('en_to_ru'), **btn_opts).pack(side='left', padx=5)
@@ -220,7 +220,7 @@ class LayoutConverterApp:
         self.root.wait_window(dialog)
         return self.dialog_result
 
-    # Копирование результата в буфер обмена
+    # Копирование результата в буфер обмена \ # Copy result to clipboard
     def copy_to_clipboard(self):
         text = self.output_text.get("1.0", tk.END).strip()
         if text:
@@ -230,7 +230,7 @@ class LayoutConverterApp:
         else:
             self.set_status("ERROR: OUTPUT BUFFER EMPTY")
 
-    # Вставка текста из буфера обмена
+    # Вставка текста из буфера обмена \ # Paste text from clipboard
     def paste_from_clipboard(self):
         try:
             text = self.root.clipboard_get()
@@ -240,13 +240,13 @@ class LayoutConverterApp:
         except tk.TclError:
             self.set_status("ERROR: CLIPBOARD EMPTY")
 
-    # Очистка обоих полей
+    # Очистка обоих полей \ # Clear both fields
     def clear_fields(self):
         self.input_text.delete("1.0", tk.END)
         self.output_text.delete("1.0", tk.END)
         self.set_status("BUFFERS CLEARED")
 
-# Точка входа в приложение
+# Точка входа в приложение \ # Application entry point
 if __name__ == "__main__":
     root = tk.Tk()
     app = LayoutConverterApp(root)
